@@ -154,7 +154,7 @@ async function tiktokConnection() {
 
             if (tikFinityStatus.disconnected == false) {
                 notifyError({
-                    title: 'ChatRD ❌ TikFinty',
+                    title: 'ChatRD ❌ TikFinity',
                     text: ``
                 });
             }
@@ -171,7 +171,7 @@ async function tiktokConnection() {
 
                 if (tikFinityStatus.error == false) {
                     notifyError({
-                        title: 'ChatRD ⚠️ TikFinty',
+                        title: 'ChatRD ⚠️ TikFinity',
                         text: ``
                     });
                 }
@@ -310,15 +310,6 @@ async function tiktokEulerChatMessage(data) {
 
     const classes = ['tiktok', 'msg'];
     const avatarImage = data.profilePictureUrl;
-    
-    // const [badgesHTML, roles] = await Promise.all([
-    //     getTikTokBadges(data),
-    //     getTiktokRoles(data)
-    // ]);
-
-    // if (data.uniqueId === data.tikfinityUsername) roles.push('streamer');
-    // if (data.isModerator) roles.push('moderator');
-    // if (data.isSubscriber) roles.push('subscriber');
 
     header.remove();
     firstMessage.remove();

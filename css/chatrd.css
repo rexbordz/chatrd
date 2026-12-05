@@ -612,6 +612,7 @@ body:has(.chat.noscrollbar) #bars {
     max-width: 100%;
     border-radius: 5px;
     overflow-wrap: break-word;
+    margin-bottom: 4px;
 }
 
 .chat .item img {
@@ -639,6 +640,10 @@ body:has(.chat.noscrollbar) #bars {
     height: 28px;
     vertical-align: middle;
     margin: 0 1px;
+}
+
+.chat .item .info {
+    margin-bottom: 2px;
 }
 
 .chat .item .info .avatar {
@@ -975,10 +980,10 @@ body:has(.chat.noscrollbar) #bars {
 .chat .event .message {
     display: inline-flex;
     flex-direction: column;
-    padding: 10px;
+    padding: 8px;
     gap: 2px;
     border-radius: 5px;
-    max-width: 100%;
+    width: 100%;
     overflow-wrap: break-word;
 }
 
