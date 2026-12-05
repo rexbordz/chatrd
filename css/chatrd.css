@@ -5,10 +5,10 @@
 :root {
     --dropShadow: 0 2px 4px rgba(0,0,0,0.5);
     --emoteSize: 22px;
-    --avatarSize: 32px;
+    --avatarSize: 1.2em;
     --blackOpaque: rgba(0,0,0,0.4);
 
-    --transition: all ease-in-out 250ms, opacity ease-in-out 500ms;
+    --transition: all ease-in-out 250ms, opacity ease-in-out 300ms;
 }
 
 

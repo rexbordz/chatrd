@@ -96,6 +96,54 @@
 }
 
 
+/* ------------------------------------------------------------------ */
+/* TIKTOK BADGES FROM EULER (data.badges) - mirrors style.css         */
+/* Markup: <span class="badge tiktokBadge" style="background/border"> */
+/*           <img><span class="tiktok-badge-text"></span></span>      */
+/* ------------------------------------------------------------------ */
+
+.chat .item.tiktok span.badge.tiktokBadge {
+    /* same as style.css .tiktokBadge */
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    border-radius: 3px;
+    margin: 1px;                 /* style.css .badge */
+    padding: 0 0.1em;
+    background: none;
+
+    /* SIZING - KEPT FOR NOW: module.css `span.badge` above already sets its own
+       sizing (width/height 24px, font-size 12px). A fixed 24px box would clip
+       text badges, so width/height are set to auto here. style.css instead
+       sizes the badge from the 1em text size (height: 1em). */
+    width: auto;
+    height: auto;
+}
+
+.chat .item.tiktok span.badge.tiktokBadge img {
+    /* style.css: .badge img { height: 1em; width: auto; vertical-align: middle } */
+    width: auto;
+    margin: 0;
+    vertical-align: middle;
+
+    /* SIZING - KEPT FOR NOW: 16px is module.css's existing badge image height
+       (same as the sceneEight/sceneTen img rules). style.css uses 1em. */
+    height: 16px;
+}
+
+.chat .item.tiktok span.badge.tiktokBadge .tiktok-badge-text {
+    /* same as style.css .tiktok-badge-text */
+    font-family: "TikTok Sans", sans-serif;
+    font-weight: 700;
+    margin: 0 0.3em 0 0;
+    text-transform: none !important;
+
+    /* SIZING - KEPT FOR NOW: 11px matches module.css's existing badge text
+       (the `em` rules above). style.css uses font-size: 0.6em. */
+    font-size: 11px;
+}
+
 .chat .event.tiktok .message {
     background-color: rgba(36,36,36,0.75);
 }
@@ -159,6 +207,3 @@
       rgba(241, 32, 74, 0.75)
     );
 }
-
-
-

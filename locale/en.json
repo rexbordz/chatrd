@@ -155,17 +155,17 @@
     "giftbomb_plural":           "memberships",
     "giftbomb_suffix":           " to the channel",
     "giftbomb_received_action":  " gifted a membership to ",
-    "jewels_action":             " sent you <strong>{count} {name}</strong>"
+    "jewels_action":             " sent <strong>{count} {name}</strong>"
   },
 
   "tiktok": {
     "follow_action":    " followed the channel",
     "share_action":     " shared the stream ↪️",
     "join_action":      " joined the chat",
-    "likes_action":     " sent you ",
+    "likes_action":     " sent ",
     "likes_singular":   "like",
     "likes_plural":     "likes",
-    "gift_action":      " gifted you <strong>{count} {name}</strong>",
+    "gift_action":      " sent <strong>{count} {name}</strong>",
     "sub_action":       " just subscribed to the channel.",
     "reply_label":      "Replying to <strong>@{user}</strong>"
   },

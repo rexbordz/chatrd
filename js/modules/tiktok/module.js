@@ -53,10 +53,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         waitForStreamerBot('TikTok').then(() => {
+            registerPlatformHandlersToStreamerBot(tiktokEulerMessageHandlers, '[ChatRD][TikTok - Euler]');
             tiktokConnection();
         });
     }
 });
+
+const tiktokEulerMessageHandlers = {
+    'Custom.CodeEvent': ({ data }) => {
+        switch (data.eventName) {
+
+		case 'TikTokChatMessage':
+			// console.debug(data);
+			tiktokEulerChatMessage(data.args);
+			break;
+        case 'TikTokGift':
+            tiktokGiftMessage(data.args);
+            break;
+        case 'TikTokLike':
+            console.debug(data);
+            tiktokLikesMessage(data.args);
+            break;
+        case 'TikTokFollow':
+            tiktokFollowMessage(data.args);
+            break;
+        case 'TikTokShare':
+            tiktokShareMessage(data.args);
+            break;
+        case 'TikTokJoin':
+            tiktokJoinMessage(data.args);
+            break;
+        case 'TikTokSuperFan':
+            tiktokSubMessage(data.args);
+		
+		default:
+			break;
+	}
+    }
+};
 
 
 // -----------------------
@@ -155,17 +189,6 @@ async function tiktokConnection() {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 // ---------------------------
 // TIKTOK UTILITY FUNCTIONS
 
@@ -248,6 +271,105 @@ async function tiktokChatMessage(data) {
     addMessageItem('tiktok', clone, classes, userId, messageId);
 }
 
+async function tiktokEulerChatMessage(data) {
+    
+    if (!data?.comment) { data.comment = " "; }
+    if (showTikTokMessages == false) return;
+    if (ignoreUserList.includes(data.uniqueId.toLowerCase())) return;
+    if (data.comment.startsWith("!") && excludeCommands == true) return;
+
+	const template = chatTemplate;
+	const clone = template.content.cloneNode(true);
+    const messageId = data.msgId;
+    const userId = data.userId;
+
+    const {
+        'first-message': firstMessage,
+        'shared-chat': sharedChat,
+        
+        header,
+        timestamp,
+        platform,
+        badges,
+        avatar,
+        pronouns: pronoun,
+        user,
+        
+        reply,
+        'actual-message': message
+    } = Object.fromEntries(
+        [...clone.querySelectorAll('[class]')]
+            .map(el => [el.className, el])
+    );
+
+    const classes = ['tiktok', 'msg'];
+    const avatarImage = data.profilePictureUrl;
+    
+    // const [badgesHTML, roles] = await Promise.all([
+    //     getTikTokBadges(data),
+    //     getTiktokRoles(data)
+    // ]);
+
+    // if (data.uniqueId === data.tikfinityUsername) roles.push('streamer');
+    // if (data.isModerator) roles.push('moderator');
+    // if (data.isSubscriber) roles.push('subscriber');
+
+    header.remove();
+    firstMessage.remove();
+
+    sharedChat.remove();
+    reply.remove();
+    pronoun.remove();
+
+    if (showAvatar) avatar.innerHTML = `<img src="${avatarImage}">`; else avatar.remove();
+    
+    if (showBadges) {
+        const eulerBadgesHTML = (Array.isArray(data.badges) ? data.badges : [])
+            .map(badge => {
+                const bg = tiktokAndroidColorToCss(badge.backgroundColorCode);
+                const border = tiktokAndroidColorToCss(badge.borderColorCode);
+                const style = [
+                    bg && `background: ${bg}`,
+                    border && `border: 1px solid ${border}`
+                ].filter(Boolean).join('; ');
+
+                const badgeText = badge.text ?? badge.str ?? '';
+                const textClass = badgeText !== '' ? ' class="tiktok-badge-text"' : '';
+
+                return `<span class="badge tiktokBadge"${style ? ` style="${style}"` : ''}>
+                            <img src="${badge.url}">
+                            <span${textClass}>${escapeHTML(badgeText)}</span>
+                        </span>`;
+            })
+            .join('');
+
+        if (!eulerBadgesHTML) { badges.remove(); }
+        else { badges.innerHTML = eulerBadgesHTML; }
+     }
+    else { badges.remove(); }
+
+    var color = await createRandomColor('tiktok', data.uniqueId);
+
+
+    const userLinkElement = user.querySelector('a');
+    const userLink = `https://tiktok.com/@${data.uniqueId}`;
+
+    userLinkElement.href = userLink;
+    userLinkElement.target = '_blank';
+    userLinkElement.style = `--user-color: ${color}`;
+    userLinkElement.textContent = data.nickname;
+    userLinkElement.title = `${data.nickname} @ ${userLink}`;
+
+    // if (roles.length == 0) roles.push('user');
+    // classes.push(...roles);
+
+    classes.push('user');
+
+    message.textContent = data.comment;
+    await getTikTokEmotes(data, message),
+
+    addMessageItem('tiktok', clone, classes, userId, messageId);
+}
 
 
 async function tiktokFollowMessage(data) {
@@ -546,7 +668,7 @@ async function tiktokGiftMessage(data) {
     const rotateDeg = (Math.random() * 60 - 30).toFixed(1) + 'deg';
 
     const giftHtml = renderGiftEventSuffix({
-        image : `<img style="--rotateGift: ${rotateDeg}" src="${data.giftPictureUrl}" alt="${data.giftName}">`, 
+        image : `<img style="--rotateGift: ${rotateDeg}" src="${data.giftImageUrl ?? data.giftPictureUrl}" alt="${data.giftName}">`, 
         value : `<img src="js/modules/tiktok/images/icon-tiktokcoin.svg" alt="Coins"> ${coins}`
     });
 
@@ -1016,8 +1138,13 @@ async function tiktokUpdateStatisticsFromEulerStream(data, type) {
     
 }
 
-
-
+function tiktokAndroidColorToCss(code) {
+    if (!code) return null;
+    const hex = code.replace('#', '');
+    if (hex.length === 8) return `#${hex.slice(2)}${hex.slice(0, 2)}`;
+    if (hex.length === 6) return `#${hex}`;
+    return null;
+}
 
 
 
