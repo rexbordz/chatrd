@@ -71,8 +71,9 @@ const tiktokEulerMessageHandlers = {
             tiktokGiftMessage(data.args);
             break;
         case 'TikTokLike':
-            console.debug(data);
+            // console.debug(data);
             tiktokLikesMessage(data.args);
+            tiktokUpdateStatistics(data.args, 'likes');
             break;
         case 'TikTokFollow':
             tiktokFollowMessage(data.args);
@@ -85,6 +86,11 @@ const tiktokEulerMessageHandlers = {
             break;
         case 'TikTokSuperFan':
             tiktokSubMessage(data.args);
+            break;
+        case 'TikTokRoomUser':
+            console.debug('Room User Event: ', data);
+            tiktokUpdateStatistics(data.args, 'viewers');
+            break;
 		
 		default:
 			break;
