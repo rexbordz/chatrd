@@ -650,7 +650,8 @@ async function tiktokGiftMessage(data) {
 
     header.remove();
 
-    let coins = Math.floor(data.repeatCount*data.diamondCount);
+    // let coins = Math.floor(data.repeatCount*data.diamondCount);
+    const coins = data.diamondCount;
 
     const tikTokGiftMatch = tiktokGiftsClasses.find(lv => coins >= lv.min && coins <= lv.max);
     classes.push(tikTokGiftMatch.class);
@@ -748,7 +749,7 @@ async function getTikTokEmotes(data, messageElement) {
         }
 
         const img = document.createElement('img');
-        img.src = emote.emoteImageUrl ?? emote.emote.image?.imageUrl;
+        img.src = emote.emoteImageUrl ?? emote.imageUrl;
         img.className = 'emote';
         img.dataset.emoteId = emote.emoteId;
         img.onerror = () => (img.outerHTML = emote.emoteId);

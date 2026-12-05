@@ -24,8 +24,8 @@
     vertical-align: top;
     color: #FFF;
     background: rgb(36, 36, 36, 0.75);
-    width: 24px;
-    height: 24px;
+    width: 1em;
+    height: 1em;
     font-size: 12px;
     border-radius: 3px;
     margin: 0 1px;
@@ -110,7 +110,7 @@
     gap: 2px;
     border-radius: 3px;
     margin: 1px;                 /* style.css .badge */
-    padding: 0 0.1em;
+    padding: 0.1em 0.1em;
     background: none;
 
     /* SIZING - KEPT FOR NOW: module.css `span.badge` above already sets its own
@@ -136,7 +136,7 @@
     /* same as style.css .tiktok-badge-text */
     font-family: "TikTok Sans", sans-serif;
     font-weight: 700;
-    margin: 0 0.3em 0 0;
+    margin: 0 0.3em;
     text-transform: none !important;
 
     /* SIZING - KEPT FOR NOW: 11px matches module.css's existing badge text

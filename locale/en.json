@@ -165,7 +165,7 @@
     "likes_action":     " sent ",
     "likes_singular":   "like",
     "likes_plural":     "likes",
-    "gift_action":      " sent <strong>{count} {name}</strong>",
+    "gift_action":      " sent <strong>{name} x{count}</strong>",
     "sub_action":       " just subscribed to the channel.",
     "reply_label":      "Replying to <strong>@{user}</strong>"
   },
