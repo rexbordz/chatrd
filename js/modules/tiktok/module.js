@@ -82,6 +82,7 @@ const tiktokEulerMessageHandlers = {
             tiktokShareMessage(data.args);
             break;
         case 'TikTokJoin':
+            console.info('Join Event: ', data.args);
             tiktokJoinMessage(data.args);
             break;
         case 'TikTokSuperFan':
@@ -321,28 +322,10 @@ async function tiktokEulerChatMessage(data) {
     if (showAvatar) avatar.innerHTML = `<img src="${avatarImage}">`; else avatar.remove();
     
     if (showBadges) {
-        const eulerBadgesHTML = (Array.isArray(data.badges) ? data.badges : [])
-            .map(badge => {
-                const bg = tiktokAndroidColorToCss(badge.backgroundColorCode);
-                const border = tiktokAndroidColorToCss(badge.borderColorCode);
-                const style = [
-                    bg && `background: ${bg}`,
-                    border && `border: 1px solid ${border}`
-                ].filter(Boolean).join('; ');
-
-                const badgeText = badge.text ?? badge.str ?? '';
-                const textClass = badgeText !== '' ? ' class="tiktok-badge-text"' : '';
-
-                return `<span class="badge tiktokBadge"${style ? ` style="${style}"` : ''}>
-                            <img src="${badge.url}">
-                            <span${textClass}>${escapeHTML(badgeText)}</span>
-                        </span>`;
-            })
-            .join('');
-
+        const eulerBadgesHTML = buildEulerBadgesHTML(data);
         if (!eulerBadgesHTML) { badges.remove(); }
         else { badges.innerHTML = eulerBadgesHTML; }
-     }
+    }
     else { badges.remove(); }
 
     var color = await createRandomColor('tiktok', data.uniqueId);
@@ -450,11 +433,11 @@ async function tiktokShareMessage(data) {
 }
 
 async function tiktokJoinMessage(data) {
-    
+
     if (showTikTokJoins == false) return;
 
     const template = eventTemplate;
-	const clone = template.content.cloneNode(true);
+    const clone = template.content.cloneNode(true);
     const messageId = data.msgId;
     const userId = data.userId;
 
@@ -471,6 +454,7 @@ async function tiktokJoinMessage(data) {
     );
 
     const classes = ['tiktok', 'join'];
+    const badgesHTML = showBadges ? buildEulerBadgesHTML(data) : '';
 
     header.remove();
     message.remove();
@@ -485,9 +469,11 @@ async function tiktokJoinMessage(data) {
     userLinkElement.title = `${data.nickname} @ ${userLink}`;
 
     action.innerHTML = tRD('tiktok.join_action');
-    
+
+    setEventBadges(clone, badgesHTML);
+
     const joinElement = [...chatContainer.querySelectorAll(".event.tiktok.join")].at(-1);
-    
+
     if (!joinElement) {
         addEventItem('tiktok', clone, classes, userId, messageId);
         return;
@@ -509,10 +495,11 @@ async function tiktokJoinMessage(data) {
     userLinkElement.textContent = data.nickname;
     userLinkElement.title = `${data.nickname} @ ${userLink}`;
 
-    messageElement.classList.add('animate__animated', 'animate__faster', animateClass);
-    
-    appendOrPrepend(chatContainer, joinParent);
+    setEventBadges(joinElement, badgesHTML);
 
+    messageElement.classList.add('animate__animated', 'animate__faster', animateClass);
+
+    appendOrPrepend(chatContainer, joinParent);
 }
 
 async function tiktokLikesMessage(data) {
@@ -1142,6 +1129,45 @@ function tiktokAndroidColorToCss(code) {
     if (hex.length === 8) return `#${hex.slice(2)}${hex.slice(0, 2)}`;
     if (hex.length === 6) return `#${hex}`;
     return null;
+}
+
+function buildEulerBadgesHTML(data) {
+    return (Array.isArray(data?.badges) ? data.badges : [])
+        .map(badge => {
+            const bg = tiktokAndroidColorToCss(badge.backgroundColorCode);
+            const border = tiktokAndroidColorToCss(badge.borderColorCode);
+            const style = [
+                bg && `background: ${bg}`,
+                border && `border: 1px solid ${border}`
+            ].filter(Boolean).join('; ');
+
+            const badgeText = badge.text ?? badge.str ?? '';
+            const textClass = badgeText !== '' ? ' class="tiktok-badge-text"' : '';
+
+            return `<span class="badge tiktokBadge"${style ? ` style="${style}"` : ''}>
+                        <img src="${badge.url}">
+                        <span${textClass}>${escapeHTML(badgeText)}</span>
+                    </span>`;
+        })
+        .join('');
+}
+
+// Works on a cloned template fragment or an element already in the DOM.
+function setEventBadges(root, html) {
+    let badgesEl = root.querySelector('.badges');
+
+    if (!html) {
+        badgesEl?.remove();
+        return;
+    }
+
+    if (!badgesEl) {
+        badgesEl = document.createElement('span');
+        badgesEl.className = 'badges';
+        root.querySelector('.info .user')?.before(badgesEl);
+    }
+
+    badgesEl.innerHTML = html;
 }
 
 

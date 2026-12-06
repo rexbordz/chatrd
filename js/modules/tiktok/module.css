@@ -17,7 +17,7 @@
 /* -------------------------------------- */
 
 
-.chat .item.tiktok span.badge {
+.chat .tiktok span.badge {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -102,7 +102,7 @@
 /*           <img><span class="tiktok-badge-text"></span></span>      */
 /* ------------------------------------------------------------------ */
 
-.chat .item.tiktok span.badge.tiktokBadge {
+.chat .tiktok span.badge.tiktokBadge {
     /* same as style.css .tiktokBadge */
     display: inline-flex;
     align-items: center;
@@ -121,7 +121,7 @@
     height: auto;
 }
 
-.chat .item.tiktok span.badge.tiktokBadge img {
+.chat .tiktok span.badge.tiktokBadge img {
     /* style.css: .badge img { height: 1em; width: auto; vertical-align: middle } */
     width: auto;
     margin: 0;
@@ -133,7 +133,7 @@
     height: 1.4em;
 }
 
-.chat .item.tiktok span.badge.tiktokBadge .tiktok-badge-text {
+.chat .tiktok span.badge.tiktokBadge .tiktok-badge-text {
     /* same as style.css .tiktok-badge-text */
     font-family: "TikTok Sans", sans-serif;
     font-weight: 700;
